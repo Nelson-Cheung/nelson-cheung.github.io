@@ -476,6 +476,11 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
     farMat.uniforms.uPixelRatio.value = dpr;
     headMat.uniforms.uPixelRatio.value = dpr;
+
+    // Re-render current frozen frame without advancing animation when paused
+    if (isPaused) {
+      renderer.render(scene, camera);
+    }
   }
 
   window.addEventListener('resize', handleResize);
@@ -485,6 +490,13 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const STREAK_BASE_SPEED = isSubtle ? 75 : 155;
   const NEBULA_BASE_SPEED = isSubtle ? 26 : 55;
 
+  const STORAGE_KEY = 'space-bg-paused';
+  let savedPaused = null;
+  try {
+    savedPaused = window.localStorage.getItem(STORAGE_KEY);
+  } catch (_) {}
+
+  let isPaused = savedPaused !== null ? savedPaused === 'true' : prefersReducedMotion;
   let lastTime = performance.now();
   let elapsed = 0;
   let animId = null;
@@ -537,7 +549,24 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     camera.rotateZ(Math.sin(elapsed * 0.08) * 0.022);
   }
 
+  function startLoop() {
+    if (animId !== null || isPaused || document.hidden) return;
+    lastTime = performance.now();
+    animId = requestAnimationFrame(renderFrame);
+  }
+
+  function stopLoop() {
+    if (animId !== null) {
+      cancelAnimationFrame(animId);
+      animId = null;
+    }
+  }
+
   function renderFrame(now) {
+    if (isPaused) {
+      animId = null;
+      return;
+    }
     animId = requestAnimationFrame(renderFrame);
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
@@ -548,23 +577,58 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      if (animId !== null) {
-        cancelAnimationFrame(animId);
-        animId = null;
-      }
-    } else if (!prefersReducedMotion && animId === null) {
-      lastTime = performance.now();
-      animId = requestAnimationFrame(renderFrame);
+      stopLoop();
+    } else if (!isPaused) {
+      startLoop();
     }
   });
+
+  // Floating pause/resume button (freezes WebGL scene exactly at current frame)
+  const PAUSE_ICON =
+    '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">' +
+    '<rect x="6" y="5" width="4" height="14" rx="1.2"></rect>' +
+    '<rect x="14" y="5" width="4" height="14" rx="1.2"></rect>' +
+    '</svg>';
+  const PLAY_ICON =
+    '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">' +
+    '<path d="M8 5.4v13.2a1 1 0 0 0 1.52.85l10.2-6.6a1 1 0 0 0 0-1.7L9.52 4.55A1 1 0 0 0 8 5.4z"></path>' +
+    '</svg>';
+
+  const toggleBtn = document.createElement('button');
+  toggleBtn.type = 'button';
+  toggleBtn.className = 'space-motion-toggle';
+
+  function syncToggleUI() {
+    toggleBtn.classList.toggle('is-paused', isPaused);
+    toggleBtn.setAttribute('aria-pressed', String(isPaused));
+    const label = isPaused ? '恢复动态背景' : '暂停动态背景';
+    toggleBtn.setAttribute('aria-label', label);
+    toggleBtn.setAttribute('title', label);
+    toggleBtn.innerHTML = isPaused ? PLAY_ICON : PAUSE_ICON;
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    isPaused = !isPaused;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, String(isPaused));
+    } catch (_) {}
+    if (isPaused) {
+      stopLoop();
+    } else {
+      startLoop();
+    }
+    syncToggleUI();
+  });
+
+  syncToggleUI();
+  document.body.appendChild(toggleBtn);
 
   // Render initial frame and reveal canvas smoothly
   updateScene(0.016);
   renderer.render(scene, camera);
   document.documentElement.classList.add('space-webgl-ready');
 
-  if (!prefersReducedMotion) {
-    lastTime = performance.now();
-    animId = requestAnimationFrame(renderFrame);
+  if (!isPaused) {
+    startLoop();
   }
 })();
