@@ -11,6 +11,8 @@
 <body>
   <div class="homepage">
     <div class="background-image" style="background-image: url('media/space.jpg');"></div>
+    <canvas id="space-canvas" class="space-canvas" aria-hidden="true"></canvas>
+    <div class="space-vignette" aria-hidden="true"></div>
     <div class="profile-container">
       <div class="avatar-wrapper">
         <img class="avatar" src="images/avatar.png" alt="Nelson Cheung" width="180" height="180">
@@ -39,5 +41,6 @@
       </div>
     </div>
   </div>
+  <script type="module" src="js/space-background.js"></script>
 </body>
 </html>
