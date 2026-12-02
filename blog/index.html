@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- generated-by: scripts/build_blog.py -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog · Nelson Cheung</title>
+  <meta name="description" content="Nelson Cheung 的深空日志与随笔">
+  <link rel="stylesheet" href="../css/blog.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+  <div class="background-image" style="background-image: url('../media/space.jpg');"></div>
+  <canvas id="space-canvas" class="space-canvas" data-mode="subtle" aria-hidden="true"></canvas>
+  <div class="space-vignette" aria-hidden="true"></div>
+  <div class="blog-shell">
+    <main class="blog-main">
+      <a class="back-link" href="../">← Home</a>
+      <section class="blog-hero">
+        <h1><span class="gradient-text">Deep Space Log</span></h1>
+        <p class="blog-subtitle">记录思考、技术探索与生活片段 · 共 1 篇</p>
+      </section>
+      <div class="tag-filter-bar" role="region" aria-label="按标签筛选文章">
+        <button class="tag-filter-btn is-active" type="button" data-tag="all">All <span class="tag-count">1</span></button><button class="tag-filter-btn" type="button" data-tag="Frontend">Frontend <span class="tag-count">1</span></button><button class="tag-filter-btn" type="button" data-tag="Notes">Notes <span class="tag-count">1</span></button><button class="tag-filter-btn" type="button" data-tag="Space">Space <span class="tag-count">1</span></button>
+      </div>
+      <section class="post-list" aria-label="文章列表">
+        <article class="post-card" data-tags="Space|Frontend|Notes"><div class="post-meta"><time datetime="2026-12-02">2026-12-02</time><span class="meta-sep">·</span><span>3 min read</span></div><h2 class="post-card-title"><a href="./welcome-to-deep-space/">深空启航：用纯静态方式搭建个人博客</a></h2><p class="post-card-summary">记录把个人主页升级为 Three.js 3D 深空巡航背景，并用零依赖 Python 脚本搭建极简静态博客的完整思路。</p><div class="post-tags"><button class="tag-chip" type="button" data-filter-tag="Space">#Space</button><button class="tag-chip" type="button" data-filter-tag="Frontend">#Frontend</button><button class="tag-chip" type="button" data-filter-tag="Notes">#Notes</button></div></article>
+      </section>
+      <div id="filter-empty" class="empty-state" hidden>该标签下暂无文章。</div>
+    </main>
+  </div>
+  <script type="module" src="../js/space-background.js"></script>
+  <script>
+    (function () {
+      const buttons = Array.from(document.querySelectorAll('.tag-filter-btn'));
+      const cards = Array.from(document.querySelectorAll('.post-card'));
+      const chips = Array.from(document.querySelectorAll('.tag-chip[data-filter-tag]'));
+      const emptyEl = document.getElementById('filter-empty');
+
+      function applyTag(tag, updateUrl) {
+        let visible = 0;
+        buttons.forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.tag === tag);
+        });
+        cards.forEach((card) => {
+          const tags = (card.dataset.tags || '').split('|').filter(Boolean);
+          const match = tag === 'all' || tags.includes(tag);
+          card.classList.toggle('is-hidden', !match);
+          if (match) visible += 1;
+        });
+        if (emptyEl) {
+          emptyEl.hidden = visible > 0 || cards.length === 0;
+        }
+        if (updateUrl) {
+          const url = new URL(window.location.href);
+          if (tag === 'all') {
+            url.searchParams.delete('tag');
+          } else {
+            url.searchParams.set('tag', tag);
+          }
+          window.history.replaceState({}, '', url);
+        }
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => applyTag(btn.dataset.tag, true));
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => applyTag(chip.dataset.filterTag, true));
+      });
+
+      const initialTag = new URLSearchParams(window.location.search).get('tag');
+      if (initialTag && buttons.some((b) => b.dataset.tag === initialTag)) {
+        applyTag(initialTag, false);
+      }
+    })();
+  </script>
+</body>
+</html>

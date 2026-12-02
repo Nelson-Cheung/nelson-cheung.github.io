@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- generated-by: scripts/build_blog.py -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>深空启航：用纯静态方式搭建个人博客 · Nelson Cheung</title>
+  <meta name="description" content="记录把个人主页升级为 Three.js 3D 深空巡航背景，并用零依赖 Python 脚本搭建极简静态博客的完整思路。">
+  <link rel="stylesheet" href="../../css/blog.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+  <div class="background-image" style="background-image: url('../../media/space.jpg');"></div>
+  <canvas id="space-canvas" class="space-canvas" data-mode="subtle" aria-hidden="true"></canvas>
+  <div class="space-vignette" aria-hidden="true"></div>
+  <div class="blog-shell">
+    <main class="post-layout">
+      <article class="article-card">
+        <div class="article-top-nav">
+          <a class="back-link" href="../">← Blog</a>
+          <span class="meta-sep">/</span>
+          <a class="back-link" href="../../">Home</a>
+        </div>
+        <header class="article-header">
+          <div class="post-meta">
+            <time datetime="2026-12-02">2026-12-02</time>
+            <span class="meta-sep">·</span>
+            <span>3 min read</span>
+          </div>
+          <h1 class="article-title">深空启航：用纯静态方式搭建个人博客</h1>
+          <div class="post-tags"><a class="tag-chip" href="../?tag=Space">#Space</a><a class="tag-chip" href="../?tag=Frontend">#Frontend</a><a class="tag-chip" href="../?tag=Notes">#Notes</a></div>
+        </header>
+        <details class="toc-mobile"><summary>目录 · Contents</summary><ul class="toc-list"><li class="toc-item toc-level-2"><a href="#为什么不用博客框架">为什么不用博客框架</a></li>
+<li class="toc-item toc-level-2"><a href="#如何写一篇新文章">如何写一篇新文章</a></li>
+<li class="toc-item toc-level-3"><a href="#本地预览与自动部署">本地预览与自动部署</a></li>
+<li class="toc-item toc-level-3"><a href="#支持的排版特性">支持的排版特性</a></li>
+<li class="toc-item toc-level-2"><a href="#写在最后">写在最后</a></li></ul></details>
+        <div class="prose">
+          <p>欢迎来到这里。相比套用笨重的博客框架，我更希望这片小小的个人空间保持纯粹——<strong>只需要在 <code>blog/posts/</code> 里写纯 Markdown</strong>，推送到 GitHub 后自动构建为与首页深空风格一致的静态页面。</p>
+<blockquote><p>Freedom and Romance Last Forever — 唯自由与浪漫不可辜负。</p></blockquote>
+<h2 id="为什么不用博客框架">为什么不用博客框架<a class="heading-anchor" href="#为什么不用博客框架" aria-label="Link to 为什么不用博客框架">#</a></h2>
+<p>传统的静态博客系统（如 Hugo、Hexo、Jekyll）功能很全，但也常常伴随着主题升级、插件兼容、依赖维护等隐性负担。对于一个个人主页而言，自己掌控全部 HTML、CSS 和构建脚本反而更轻松：</p>
+<ul><li><strong>零额外依赖</strong>：构建脚本只使用 Python 标准库，在本地与 GitHub Actions 上几十毫秒即可跑完。</li><li><strong>风格完全统一</strong>：博客列表页与正文页直接复用首页的 Three.js 深空星场与暖橙渐变配色。</li><li><strong>专注写作</strong>：以后每次写文章，只需新建一个 <code>.md</code> 文件，不再需要手动维护文章清单。</li></ul>
+<h2 id="如何写一篇新文章">如何写一篇新文章<a class="heading-anchor" href="#如何写一篇新文章" aria-label="Link to 如何写一篇新文章">#</a></h2>
+<p>在 <code>blog/posts/</code> 目录下新建一个以 <code>YYYY-MM-DD-slug.md</code> 命名的文件，在顶部写上简单的元信息即可：</p>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">markdown</span><button class="copy-code-btn" type="button">Copy</button></div><pre><code class="language-markdown">---
+title: 我的新文章标题
+date: 2026-12-05
+tags: [Tech, Thinking]
+summary: 一句话摘要，会显示在博客列表卡片上。
+---
+
+## 正文标题
+
+这里开始写 Markdown 正文……</code></pre></div>
+<h3 id="本地预览与自动部署">本地预览与自动部署<a class="heading-anchor" href="#本地预览与自动部署" aria-label="Link to 本地预览与自动部署">#</a></h3>
+<p>本地想预览渲染效果时，运行下面两条命令即可：</p>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">bash</span><button class="copy-code-btn" type="button">Copy</button></div><pre><code class="language-bash">python3 scripts/build_blog.py
+python3 -m http.server 8000</code></pre></div>
+<p>推送到 <code>main</code> 分支后，<code>.github/workflows/pages.yml</code> 会自动执行 <code>build_blog.py</code> 并将 <code>blog/</code> 一同部署到 GitHub Pages：</p>
+<div class="code-block"><div class="code-block-header"><span class="code-lang">yaml</span><button class="copy-code-btn" type="button">Copy</button></div><pre><code class="language-yaml">- name: Build blog
+  run: python3 scripts/build_blog.py
+- name: Prepare site
+  run: |
+    mkdir -p _site
+    cp index.html _site/
+    cp -R blog css images js media uploads _site/</code></pre></div>
+<h3 id="支持的排版特性">支持的排版特性<a class="heading-anchor" href="#支持的排版特性" aria-label="Link to 支持的排版特性">#</a></h3>
+<p>构建脚本支持常见的 Markdown 语法与阅读体验增强：</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align: left;">功能</th><th style="text-align: left;">说明</th></tr></thead><tbody><tr><td style="text-align: left;">自动目录（TOC）</td><td style="text-align: left;">根据 <code>H2</code> / <code>H3</code> 标题自动生成右侧跟随目录与移动端折叠目录</td></tr><tr><td style="text-align: left;">标签筛选</td><td style="text-align: left;">首页自动汇总所有文章标签，支持点击与 URL <code>?tag=</code> 筛选</td></tr><tr><td style="text-align: left;">代码高亮</td><td style="text-align: left;">自动识别语言并高亮展示，附带一键复制按钮</td></tr><tr><td style="text-align: left;">草稿模式</td><td style="text-align: left;">在 frontmatter 中设置 <code>draft: true</code> 即可暂不发布</td></tr></tbody></table></div>
+<h2 id="写在最后">写在最后<a class="heading-anchor" href="#写在最后" aria-label="Link to 写在最后">#</a></h2>
+<p>把复杂留给工具，把安静和自由留给写作。接下来这里会陆续记录一些技术探索、工程笔记与日常随想。</p>
+        </div>
+        
+      </article>
+      <aside class="toc-rail" aria-label="文章目录"><div class="toc-ticks" aria-hidden="true"><a class="toc-tick toc-level-2" href="#为什么不用博客框架" aria-label="为什么不用博客框架" title="为什么不用博客框架"></a>
+<a class="toc-tick toc-level-2" href="#如何写一篇新文章" aria-label="如何写一篇新文章" title="如何写一篇新文章"></a>
+<a class="toc-tick toc-level-3" href="#本地预览与自动部署" aria-label="本地预览与自动部署" title="本地预览与自动部署"></a>
+<a class="toc-tick toc-level-3" href="#支持的排版特性" aria-label="支持的排版特性" title="支持的排版特性"></a>
+<a class="toc-tick toc-level-2" href="#写在最后" aria-label="写在最后" title="写在最后"></a></div><nav class="toc-drawer"><ul class="toc-list"><li class="toc-item toc-level-2"><a href="#为什么不用博客框架">为什么不用博客框架</a></li>
+<li class="toc-item toc-level-2"><a href="#如何写一篇新文章">如何写一篇新文章</a></li>
+<li class="toc-item toc-level-3"><a href="#本地预览与自动部署">本地预览与自动部署</a></li>
+<li class="toc-item toc-level-3"><a href="#支持的排版特性">支持的排版特性</a></li>
+<li class="toc-item toc-level-2"><a href="#写在最后">写在最后</a></li></ul></nav></aside>
+    </main>
+  </div>
+  <script type="module" src="../../js/space-background.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js" defer onload="if(window.hljs)hljs.highlightAll()"></script>
+  <script>
+    (function () {
+      // Copy code button handler
+      document.querySelectorAll('.copy-code-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const codeEl = btn.closest('.code-block')?.querySelector('pre code');
+          if (!codeEl) return;
+          try {
+            await navigator.clipboard.writeText(codeEl.textContent || '');
+            const prev = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = prev; }, 1600);
+          } catch (_) {
+            btn.textContent = 'Failed';
+            setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+          }
+        });
+      });
+
+      // Scrollspy for abstract right-edge TOC rail
+      const tocLinks = Array.from(document.querySelectorAll('.toc-rail .toc-item a'));
+      const tocTicks = Array.from(document.querySelectorAll('.toc-rail .toc-tick'));
+      if (!tocLinks.length) return;
+      const headings = tocLinks
+        .map((a) => document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))))
+        .filter(Boolean);
+
+      function setActive(id) {
+        tocLinks.forEach((a) => {
+          const match = decodeURIComponent(a.getAttribute('href').slice(1)) === id;
+          a.classList.toggle('is-active', match);
+        });
+        tocTicks.forEach((t) => {
+          const match = decodeURIComponent(t.getAttribute('href').slice(1)) === id;
+          t.classList.toggle('is-active', match);
+        });
+      }
+
+      if (headings.length) {
+        function syncActiveHeading() {
+          let current = headings[0].id;
+          const threshold = 140;
+          for (const h of headings) {
+            if (h.getBoundingClientRect().top <= threshold) {
+              current = h.id;
+            } else {
+              break;
+            }
+          }
+          setActive(current);
+        }
+        syncActiveHeading();
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(() => {
+              syncActiveHeading();
+              ticking = false;
+            });
+          }
+        }, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>

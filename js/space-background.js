@@ -4,6 +4,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const canvas = document.getElementById('space-canvas');
   if (!canvas) return;
 
+  const isSubtle = canvas.dataset.mode === 'subtle';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let renderer;
@@ -55,7 +56,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   // ---------------------------------------------------------------------------
   // Layer 1: Deep Far-Field Starfield (rich twinkling stars drifting forward)
   // ---------------------------------------------------------------------------
-  const FAR_COUNT = window.innerWidth < 768 ? 2000 : 3800;
+  const FAR_COUNT = isSubtle
+    ? (window.innerWidth < 768 ? 1200 : 2200)
+    : (window.innerWidth < 768 ? 2000 : 3800);
   const FAR_DEPTH = 1900;
   const FAR_SPREAD = 1550;
 
@@ -152,7 +155,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   // ---------------------------------------------------------------------------
   // Layer 2: Calm Streaming Particles (3D radial streak tails + glowing heads)
   // ---------------------------------------------------------------------------
-  const STREAK_COUNT = window.innerWidth < 768 ? 300 : 540;
+  const STREAK_COUNT = isSubtle
+    ? (window.innerWidth < 768 ? 110 : 190)
+    : (window.innerWidth < 768 ? 300 : 540);
   const STREAK_DEPTH = 1500;
 
   const streakSpeeds = new Float32Array(STREAK_COUNT);
@@ -456,29 +461,6 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   }
 
   // ---------------------------------------------------------------------------
-  // Gentle Pointer Parallax (subtle depth response without distracting motion)
-  // ---------------------------------------------------------------------------
-  const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
-
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      pointer.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
-      pointer.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
-    },
-    { passive: true }
-  );
-
-  window.addEventListener(
-    'pointerleave',
-    () => {
-      pointer.targetX = 0;
-      pointer.targetY = 0;
-    },
-    { passive: true }
-  );
-
-  // ---------------------------------------------------------------------------
   // Resize & Visibility Handling
   // ---------------------------------------------------------------------------
   function handleResize() {
@@ -499,9 +481,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   window.addEventListener('resize', handleResize);
 
   // Calm cruise speeds (units per second)
-  const FAR_BASE_SPEED = 45;
-  const STREAK_BASE_SPEED = 155;
-  const NEBULA_BASE_SPEED = 55;
+  const FAR_BASE_SPEED = isSubtle ? 22 : 45;
+  const STREAK_BASE_SPEED = isSubtle ? 75 : 155;
+  const NEBULA_BASE_SPEED = isSubtle ? 26 : 55;
 
   let lastTime = performance.now();
   let elapsed = 0;
@@ -548,14 +530,11 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       mesh.material.uniforms.uOpacity.value = mesh.userData.baseOpacity * farFade * nearFade;
     }
 
-    // 4. Gentle organic camera cruise & smooth pointer parallax
-    pointer.x += (pointer.targetX - pointer.x) * Math.min(dt * 2.2, 1);
-    pointer.y += (pointer.targetY - pointer.y) * Math.min(dt * 2.2, 1);
-
-    camera.position.x = pointer.x * 16 + Math.sin(elapsed * 0.14) * 5;
-    camera.position.y = -pointer.y * 11 + Math.cos(elapsed * 0.11) * 4;
-    camera.lookAt(pointer.x * 38, -pointer.y * 26, -600);
-    camera.rotateZ(Math.sin(elapsed * 0.08) * 0.022 - pointer.x * 0.018);
+    // 4. Gentle organic camera cruise (no pointer tracking)
+    camera.position.x = Math.sin(elapsed * 0.14) * 5;
+    camera.position.y = Math.cos(elapsed * 0.11) * 4;
+    camera.lookAt(0, 0, -600);
+    camera.rotateZ(Math.sin(elapsed * 0.08) * 0.022);
   }
 
   function renderFrame(now) {
