@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume · Nelson Cheung</title>
+  <meta name="description" content="Resume of Nelson Cheung (Junyu Zhang)">
+  <link rel="stylesheet" href="../css/space-page.css">
+  <link rel="stylesheet" href="../css/resume.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+  <div class="background-image" style="background-image: url('../media/space.jpg');"></div>
+  <canvas id="space-canvas" class="space-canvas" data-mode="subtle" aria-hidden="true"></canvas>
+  <div class="space-vignette" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <main class="page-layout">
+      <article class="surface-card">
+        <div class="page-top-nav">
+          <a class="back-link" href="../">← Home</a>
+        </div>
+
+        <header class="resume-header">
+          <h1 class="resume-name"><span class="gradient-text">Nelson Cheung</span></h1>
+          <p class="resume-meta">Junyu Zhang / Kwanyu Cheung · Guangzhou, China</p>
+        </header>
+
+        <details class="toc-mobile">
+          <summary>Sections</summary>
+          <ul class="toc-list">
+            <li class="toc-item toc-level-2"><a href="#education">Education</a></li>
+            <li class="toc-item toc-level-2"><a href="#experience">Experience</a></li>
+            <li class="toc-item toc-level-2"><a href="#publication">Publication</a></li>
+            <li class="toc-item toc-level-2"><a href="#talks">Talks</a></li>
+            <li class="toc-item toc-level-2"><a href="#awards">Awards</a></li>
+            <li class="toc-item toc-level-2"><a href="#teaching">Teaching</a></li>
+          </ul>
+        </details>
+
+        <section id="education" class="resume-section">
+          <h2 class="resume-section-title">Education</h2>
+          <div class="resume-list">
+            <div class="resume-item">
+              <div class="resume-item-head">
+                <div class="resume-item-title">Sun Yat-sen University</div>
+                <div class="resume-item-date">2022 – Present</div>
+              </div>
+              <div class="resume-item-subtitle">Ph.D. in Computer Science · Advisor: Pengfei Chen</div>
+            </div>
+
+            <div class="resume-item">
+              <div class="resume-item-head">
+                <div class="resume-item-title">Sun Yat-sen University</div>
+                <div class="resume-item-date">2018 – 2022</div>
+              </div>
+              <div class="resume-item-subtitle">B.E. in Computer Science</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" class="resume-section">
+          <h2 class="resume-section-title">Experience</h2>
+          <div class="resume-list">
+            <div class="resume-item">
+              <div class="resume-item-head">
+                <div class="resume-item-title">Huawei 2012 Lab · Research Intern</div>
+                <div class="resume-item-date">2021.07 – 2022.07</div>
+              </div>
+              <ul class="resume-bullets">
+                <li>Built Linux kernel security modules for Huawei Cloud SRE.</li>
+                <li>Designed anomaly detection and interception mechanisms.</li>
+              </ul>
+            </div>
+
+            <div class="resume-item">
+              <div class="resume-item-head">
+                <div class="resume-item-title">
+                  A Concise Tutorial of Operating System
+                  <a class="resume-pill resume-pill-sm" href="https://github.com/YatSenOS/YatSenOS-Tutorial-Volume-1" target="_blank" rel="noopener">
+                    <i class="fas fa-book" aria-hidden="true"></i>
+                    <span>Book</span>
+                  </a>
+                </div>
+                <div class="resume-item-date">2021.03 – 2021.07</div>
+              </div>
+              <div class="resume-item-subtitle">
+                OS lab tutorial for SYSU courses (advised by Pengfei Chen) · 400+ GitHub stars
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="publication" class="resume-section">
+          <h2 class="resume-section-title">Publication</h2>
+          <div class="pub-card">
+            <div class="pub-title">
+              Real-Time Intrusion Detection and Prevention with Neural Network in Kernel Using eBPF
+            </div>
+            <div class="pub-authors">
+              <strong>Junyu Zhang</strong>, Pengfei Chen*, Zilong He, Hongyang Chen, Xiaoyun Li
+            </div>
+            <div class="pub-footer">
+              <span class="pub-venue"><em>IEEE/IFIP DSN 2024</em>, pp. 416–428</span>
+              <span class="pub-links">
+                <a class="resume-pill resume-pill-sm" href="https://github.com/IntelligentDDS/NN-eBPF" target="_blank" rel="noopener">
+                  <i class="fab fa-github" aria-hidden="true"></i>
+                  <span>Code</span>
+                </a>
+                <a class="resume-pill resume-pill-sm" href="https://ieeexplore.ieee.org/document/10646951/" target="_blank" rel="noopener">
+                  <i class="fas fa-file-lines" aria-hidden="true"></i>
+                  <span>Paper</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section id="talks" class="resume-section">
+          <h2 class="resume-section-title">Talks</h2>
+          <div class="compact-list">
+            <div class="compact-row">
+              <div class="compact-main">
+                <span class="compact-title">In-Kernel Intelligence with eBPF</span>
+                <span class="compact-sub">Xi’an Univ. of Posts &amp; Telecommunications</span>
+                <a class="resume-pill resume-pill-sm" href="https://www.bilibili.com/video/BV1Mt42177Fn/" target="_blank" rel="noopener">
+                  <i class="fas fa-play-circle" aria-hidden="true"></i>
+                  <span>Video</span>
+                </a>
+              </div>
+              <div class="compact-date">2024.04</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="awards" class="resume-section">
+          <h2 class="resume-section-title">Awards</h2>
+          <div class="compact-list">
+            <div class="compact-row">
+              <div class="compact-main">
+                <span class="compact-title">Tencent Rhino-Bird Elite Training Program</span>
+              </div>
+              <div class="compact-date">2026 – 2027</div>
+            </div>
+
+            <div class="compact-row">
+              <div class="compact-main">
+                <span class="compact-title">SYSU Outstanding Student Scholarship</span>
+              </div>
+              <div class="compact-date">2019 – 2027</div>
+            </div>
+
+            <div class="compact-row">
+              <div class="compact-main">
+                <span class="compact-title">Guangdong Everbright Bank Scholarship</span>
+              </div>
+              <div class="compact-date">2022</div>
+            </div>
+
+            <div class="compact-row">
+              <div class="compact-main">
+                <span class="compact-title">National Computer System Ability Competition (OS Design) · Third Prize</span>
+              </div>
+              <div class="compact-date">2021</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="teaching" class="resume-section">
+          <h2 class="resume-section-title">Teaching</h2>
+          <div class="compact-list">
+            <div class="compact-row">
+              <div class="compact-main">
+                <span class="compact-title">TA · C++ Programming</span>
+                <span class="compact-sub">Wuhui Chen</span>
+              </div>
+              <div class="compact-date">Spring 2023 – Present</div>
+            </div>
+
+            <div class="compact-row">
+              <div class="compact-main">
+                <span class="compact-title">TA · C Programming</span>
+                <span class="compact-sub">Wuhui Chen</span>
+              </div>
+              <div class="compact-date">Fall 2022 – Present</div>
+            </div>
+
+            <div class="compact-row">
+              <div class="compact-main">
+                <span class="compact-title">TA · Operating Systems</span>
+                <span class="compact-sub">Pengfei Chen</span>
+              </div>
+              <div class="compact-date">Spring 2021</div>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <aside class="toc-rail" aria-label="Resume sections">
+        <div class="toc-ticks" aria-hidden="true">
+          <a class="toc-tick toc-level-2" href="#education" aria-label="Education" title="Education"></a>
+          <a class="toc-tick toc-level-2" href="#experience" aria-label="Experience" title="Experience"></a>
+          <a class="toc-tick toc-level-2" href="#publication" aria-label="Publication" title="Publication"></a>
+          <a class="toc-tick toc-level-2" href="#talks" aria-label="Talks" title="Talks"></a>
+          <a class="toc-tick toc-level-2" href="#awards" aria-label="Awards" title="Awards"></a>
+          <a class="toc-tick toc-level-2" href="#teaching" aria-label="Teaching" title="Teaching"></a>
+        </div>
+        <nav class="toc-drawer">
+          <ul class="toc-list">
+            <li class="toc-item toc-level-2"><a href="#education">Education</a></li>
+            <li class="toc-item toc-level-2"><a href="#experience">Experience</a></li>
+            <li class="toc-item toc-level-2"><a href="#publication">Publication</a></li>
+            <li class="toc-item toc-level-2"><a href="#talks">Talks</a></li>
+            <li class="toc-item toc-level-2"><a href="#awards">Awards</a></li>
+            <li class="toc-item toc-level-2"><a href="#teaching">Teaching</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="../js/space-background.js"></script>
+  <script>
+    (function () {
+      const tocLinks = Array.from(document.querySelectorAll('.toc-rail .toc-item a'));
+      const tocTicks = Array.from(document.querySelectorAll('.toc-rail .toc-tick'));
+      if (!tocLinks.length) return;
+      const sections = tocLinks
+        .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+        .filter(Boolean);
+
+      function setActive(id) {
+        tocLinks.forEach((a) => {
+          a.classList.toggle('is-active', a.getAttribute('href').slice(1) === id);
+        });
+        tocTicks.forEach((t) => {
+          t.classList.toggle('is-active', t.getAttribute('href').slice(1) === id);
+        });
+      }
+
+      function syncActiveSection() {
+        let current = sections[0].id;
+        const threshold = 160;
+        for (const s of sections) {
+          if (s.getBoundingClientRect().top <= threshold) {
+            current = s.id;
+          } else {
+            break;
+          }
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          current = sections[sections.length - 1].id;
+        }
+        setActive(current);
+      }
+
+      syncActiveSection();
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(() => {
+            syncActiveSection();
+            ticking = false;
+          });
+        }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

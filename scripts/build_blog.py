@@ -478,6 +478,7 @@ def render_shell_head(title: str, description: str, rel_root: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{html.escape(title)} · {SITE_AUTHOR}</title>
   <meta name="description" content="{html.escape(description, quote=True)}">
+  <link rel="stylesheet" href="{rel_root}css/space-page.css">
   <link rel="stylesheet" href="{rel_root}css/blog.css">
   <link rel="stylesheet" href="{FA_CDN}" integrity="{FA_INTEGRITY}" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>"""
@@ -487,7 +488,7 @@ def render_shell_header(rel_root: str) -> str:
     return f"""  <div class="background-image" style="background-image: url('{rel_root}media/space.jpg');"></div>
   <canvas id="space-canvas" class="space-canvas" data-mode="subtle" aria-hidden="true"></canvas>
   <div class="space-vignette" aria-hidden="true"></div>
-  <div class="blog-shell">"""
+  <div class="page-shell">"""
 
 
 def render_shell_footer(rel_root: str) -> str:
@@ -756,9 +757,9 @@ def render_post_page(post: Post, prev_post: Post | None, next_post: Post | None)
         + "\n<body>\n"
         + render_shell_header("../../")
         + f"""
-    <main class="post-layout">
-      <article class="article-card">
-        <div class="article-top-nav">
+    <main class="page-layout">
+      <article class="surface-card">
+        <div class="page-top-nav">
           <a class="back-link" href="../">← Blog</a>
           <span class="meta-sep">/</span>
           <a class="back-link" href="../../">Home</a>

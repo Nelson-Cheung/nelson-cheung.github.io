@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>深空启航：用纯静态方式搭建个人博客 · Nelson Cheung</title>
   <meta name="description" content="记录把个人主页升级为 Three.js 3D 深空巡航背景，并用零依赖 Python 脚本搭建极简静态博客的完整思路。">
+  <link rel="stylesheet" href="../../css/space-page.css">
   <link rel="stylesheet" href="../../css/blog.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
@@ -13,10 +14,10 @@
   <div class="background-image" style="background-image: url('../../media/space.jpg');"></div>
   <canvas id="space-canvas" class="space-canvas" data-mode="subtle" aria-hidden="true"></canvas>
   <div class="space-vignette" aria-hidden="true"></div>
-  <div class="blog-shell">
-    <main class="post-layout">
-      <article class="article-card">
-        <div class="article-top-nav">
+  <div class="page-shell">
+    <main class="page-layout">
+      <article class="surface-card">
+        <div class="page-top-nav">
           <a class="back-link" href="../">← Blog</a>
           <span class="meta-sep">/</span>
           <a class="back-link" href="../../">Home</a>
