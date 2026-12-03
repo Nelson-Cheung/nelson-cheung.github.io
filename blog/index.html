@@ -4,10 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog · Nelson Cheung</title>
-  <meta name="description" content="Nelson Cheung 的深空日志与随笔">
-  <link rel="stylesheet" href="../css/space-page.css">
-  <link rel="stylesheet" href="../css/blog.css">
+  <title>Deep Space · Nelson Cheung</title>
+  <meta name="description" content="Deep Space · Nelson Cheung">
+  <link rel="stylesheet" href="../css/space-page.css?v=2">
+  <link rel="stylesheet" href="../css/blog.css?v=2">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
@@ -16,64 +16,100 @@
   <div class="space-vignette" aria-hidden="true"></div>
   <div class="page-shell">
     <main class="blog-main">
-      <a class="back-link" href="../">← Home</a>
-      <section class="blog-hero">
-        <h1><span class="gradient-text">Deep Space Log</span></h1>
-        <p class="blog-subtitle">记录思考、技术探索与生活片段 · 共 1 篇</p>
-      </section>
-      <div class="tag-filter-bar" role="region" aria-label="按标签筛选文章">
-        <button class="tag-filter-btn is-active" type="button" data-tag="all">All <span class="tag-count">1</span></button><button class="tag-filter-btn" type="button" data-tag="Frontend">Frontend <span class="tag-count">1</span></button><button class="tag-filter-btn" type="button" data-tag="Notes">Notes <span class="tag-count">1</span></button><button class="tag-filter-btn" type="button" data-tag="Space">Space <span class="tag-count">1</span></button>
+      <div class="blog-top-bar">
+        <a class="icon-nav-btn" href="../" aria-label="Home" title="Home">
+          <i class="fas fa-house" aria-hidden="true"></i>
+        </a>
+        <h1 class="blog-title"><span class="gradient-text">Deep Space</span></h1>
       </div>
-      <section class="post-list" aria-label="文章列表">
-        <article class="post-card" data-tags="Space|Frontend|Notes"><div class="post-meta"><time datetime="2026-12-02">2026-12-02</time><span class="meta-sep">·</span><span>3 min read</span></div><h2 class="post-card-title"><a href="./welcome-to-deep-space/">深空启航：用纯静态方式搭建个人博客</a></h2><p class="post-card-summary">记录把个人主页升级为 Three.js 3D 深空巡航背景，并用零依赖 Python 脚本搭建极简静态博客的完整思路。</p><div class="post-tags"><button class="tag-chip" type="button" data-filter-tag="Space">#Space</button><button class="tag-chip" type="button" data-filter-tag="Frontend">#Frontend</button><button class="tag-chip" type="button" data-filter-tag="Notes">#Notes</button></div></article>
+      <div class="blog-search" role="search">
+        <i class="fas fa-magnifying-glass blog-search-icon" aria-hidden="true"></i>
+        <input
+          id="blog-search-input"
+          class="blog-search-input"
+          type="search"
+          placeholder="Search"
+          autocomplete="off"
+          aria-label="Search posts"
+        >
+        <kbd id="blog-search-kbd" class="blog-search-kbd" aria-hidden="true">/</kbd>
+        <button id="blog-search-clear" class="blog-search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
+      </div>
+      <section class="post-list" aria-label="Posts">
+        <a class="post-row" href="./welcome-to-deep-space/" data-search="深空启航：用纯静态方式搭建个人博客 2026-12-02 记录把个人主页升级为 three.js 3d 深空巡航背景，并用零依赖 python 脚本搭建极简静态博客的完整思路。 欢迎来到这里。相比套用笨重的博客框架，我更希望这片小小的个人空间保持纯粹—— 只需要在 blog/posts/ 里写纯 markdown ，推送到 github 后自动构建为与首页深空风格一致的静态页面。 freedom and romance last forever — 唯自由与浪漫不可辜负。 为什么不用博客框架 传统的静态博客系统（如 hugo、hexo、jekyll）功能很全，但也常常伴随着主题升级、插件兼容、依赖维护等隐性负担。对于一个个人主页而言，自己掌控全部 html、css 和构建脚本反而更轻松： - 零额外依赖 ：构建脚本只使用 python 标准库，在本地与 github actions 上几十毫秒即可跑完。 - 风格完全统一 ：博客列表页与正文页直接复用首页的 three.js 深空星场与暖橙渐变配色。 - 专注写作 ：以后每次写文章，只需新建一个 .md 文件，不再需要手动维护文章清单。 如何写一篇新文章 在 blog/posts/ 目录下新建一个以 yyyy-mm-dd-slug.md 命名的文件，在顶部写上简单的元信息即可： --- title: 我的新文章标题 date: 2026-12-05 summary: 一句话摘要，会显示在博客列表卡片上。 --- 正文标题 这里开始写 markdown 正文…… 本地预览与自动部署 本地想预览渲染效果时，运行下面两条命令即可： python3 scripts/build blog.py python3 -m http.server 8000 推送到 main 分支后， .github/workflows/pages.yml 会自动执行 build blog.py 并将 blog/ 一同部署到 github pages： - name: build blog run: python3 scripts/build blog.py - name: prepare site run: mkdir -p site cp index.html site/ cp -r blog css images js media uploads site/ 支持的排版特性 构建脚本支持常见的 markdown 语法与阅读体验增强： 功能 说明 :--- :--- 自动目录（toc） 根据 h2 / h3 标题自动生成右侧跟随目录与移动端折叠目录 全文搜索 支持按文章标题、摘要与正文内容实时模糊检索 代码高亮 自动识别语言并高亮展示，附带一键复制按钮 草稿模式 在 frontmatter 中设置 draft: true 即可暂不发布 写在最后 把复杂留给工具，把安静和自由留给写作。接下来这里会陆续记录一些技术探索、工程笔记与日常随想。"><span class="post-row-left"><i class="far fa-file-lines post-row-icon" aria-hidden="true"></i><span class="post-row-title">深空启航：用纯静态方式搭建个人博客</span></span><time class="post-row-date" datetime="2026-12-02">2026-12-02</time></a>
       </section>
-      <div id="filter-empty" class="empty-state" hidden>该标签下暂无文章。</div>
+      <div id="search-empty" class="empty-state" hidden>
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+      </div>
     </main>
   </div>
   <script type="module" src="../js/space-background.js"></script>
   <script>
     (function () {
-      const buttons = Array.from(document.querySelectorAll('.tag-filter-btn'));
-      const cards = Array.from(document.querySelectorAll('.post-card'));
-      const chips = Array.from(document.querySelectorAll('.tag-chip[data-filter-tag]'));
-      const emptyEl = document.getElementById('filter-empty');
+      const input = document.getElementById('blog-search-input');
+      const clearBtn = document.getElementById('blog-search-clear');
+      const kbdHint = document.getElementById('blog-search-kbd');
+      const rows = Array.from(document.querySelectorAll('.post-row'));
+      const emptyEl = document.getElementById('search-empty');
+      if (!input) return;
 
-      function applyTag(tag, updateUrl) {
+      const total = rows.length;
+
+      function applySearch(rawQuery, updateUrl) {
+        const query = rawQuery.trim();
+        const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
         let visible = 0;
-        buttons.forEach((btn) => {
-          btn.classList.toggle('is-active', btn.dataset.tag === tag);
-        });
-        cards.forEach((card) => {
-          const tags = (card.dataset.tags || '').split('|').filter(Boolean);
-          const match = tag === 'all' || tags.includes(tag);
-          card.classList.toggle('is-hidden', !match);
+
+        rows.forEach((row) => {
+          const haystack = row.dataset.search || '';
+          const match = terms.every((term) => haystack.includes(term));
+          row.classList.toggle('is-hidden', !match);
           if (match) visible += 1;
         });
-        if (emptyEl) {
-          emptyEl.hidden = visible > 0 || cards.length === 0;
-        }
+
+        if (clearBtn) clearBtn.hidden = !query;
+        if (kbdHint) kbdHint.hidden = Boolean(query);
+        if (emptyEl) emptyEl.hidden = visible > 0 || total === 0;
+
         if (updateUrl) {
           const url = new URL(window.location.href);
-          if (tag === 'all') {
-            url.searchParams.delete('tag');
+          if (query) {
+            url.searchParams.set('q', query);
           } else {
-            url.searchParams.set('tag', tag);
+            url.searchParams.delete('q');
           }
           window.history.replaceState({}, '', url);
         }
       }
 
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => applyTag(btn.dataset.tag, true));
+      input.addEventListener('input', () => applySearch(input.value, true));
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          input.value = '';
+          applySearch('', true);
+          input.focus();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== input && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          e.preventDefault();
+          input.focus();
+        } else if (e.key === 'Escape' && document.activeElement === input) {
+          if (input.value) {
+            input.value = '';
+            applySearch('', true);
+          } else {
+            input.blur();
+          }
+        }
       });
 
-      chips.forEach((chip) => {
-        chip.addEventListener('click', () => applyTag(chip.dataset.filterTag, true));
-      });
-
-      const initialTag = new URLSearchParams(window.location.search).get('tag');
-      if (initialTag && buttons.some((b) => b.dataset.tag === initialTag)) {
-        applyTag(initialTag, false);
+      const initialQuery = new URLSearchParams(window.location.search).get('q');
+      if (initialQuery) {
+        input.value = initialQuery;
+        applySearch(initialQuery, false);
       }
     })();
   </script>

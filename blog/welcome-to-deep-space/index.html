@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>深空启航：用纯静态方式搭建个人博客 · Nelson Cheung</title>
   <meta name="description" content="记录把个人主页升级为 Three.js 3D 深空巡航背景，并用零依赖 Python 脚本搭建极简静态博客的完整思路。">
-  <link rel="stylesheet" href="../../css/space-page.css">
-  <link rel="stylesheet" href="../../css/blog.css">
+  <link rel="stylesheet" href="../../css/space-page.css?v=2">
+  <link rel="stylesheet" href="../../css/blog.css?v=2">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
@@ -18,9 +18,12 @@
     <main class="page-layout">
       <article class="surface-card">
         <div class="page-top-nav">
-          <a class="back-link" href="../">← Blog</a>
-          <span class="meta-sep">/</span>
-          <a class="back-link" href="../../">Home</a>
+          <a class="icon-nav-btn" href="../" aria-label="Deep Space" title="Deep Space">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+          </a>
+          <a class="icon-nav-btn" href="../../" aria-label="Home" title="Home">
+            <i class="fas fa-house" aria-hidden="true"></i>
+          </a>
         </div>
         <header class="article-header">
           <div class="post-meta">
@@ -29,7 +32,6 @@
             <span>3 min read</span>
           </div>
           <h1 class="article-title">深空启航：用纯静态方式搭建个人博客</h1>
-          <div class="post-tags"><a class="tag-chip" href="../?tag=Space">#Space</a><a class="tag-chip" href="../?tag=Frontend">#Frontend</a><a class="tag-chip" href="../?tag=Notes">#Notes</a></div>
         </header>
         <details class="toc-mobile"><summary>目录 · Contents</summary><ul class="toc-list"><li class="toc-item toc-level-2"><a href="#为什么不用博客框架">为什么不用博客框架</a></li>
 <li class="toc-item toc-level-2"><a href="#如何写一篇新文章">如何写一篇新文章</a></li>
@@ -47,7 +49,6 @@
 <div class="code-block"><div class="code-block-header"><span class="code-lang">markdown</span><button class="copy-code-btn" type="button">Copy</button></div><pre><code class="language-markdown">---
 title: 我的新文章标题
 date: 2026-12-05
-tags: [Tech, Thinking]
 summary: 一句话摘要，会显示在博客列表卡片上。
 ---
 
@@ -68,7 +69,7 @@ python3 -m http.server 8000</code></pre></div>
     cp -R blog css images js media uploads _site/</code></pre></div>
 <h3 id="支持的排版特性">支持的排版特性<a class="heading-anchor" href="#支持的排版特性" aria-label="Link to 支持的排版特性">#</a></h3>
 <p>构建脚本支持常见的 Markdown 语法与阅读体验增强：</p>
-<div class="table-wrap"><table><thead><tr><th style="text-align: left;">功能</th><th style="text-align: left;">说明</th></tr></thead><tbody><tr><td style="text-align: left;">自动目录（TOC）</td><td style="text-align: left;">根据 <code>H2</code> / <code>H3</code> 标题自动生成右侧跟随目录与移动端折叠目录</td></tr><tr><td style="text-align: left;">标签筛选</td><td style="text-align: left;">首页自动汇总所有文章标签，支持点击与 URL <code>?tag=</code> 筛选</td></tr><tr><td style="text-align: left;">代码高亮</td><td style="text-align: left;">自动识别语言并高亮展示，附带一键复制按钮</td></tr><tr><td style="text-align: left;">草稿模式</td><td style="text-align: left;">在 frontmatter 中设置 <code>draft: true</code> 即可暂不发布</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th style="text-align: left;">功能</th><th style="text-align: left;">说明</th></tr></thead><tbody><tr><td style="text-align: left;">自动目录（TOC）</td><td style="text-align: left;">根据 <code>H2</code> / <code>H3</code> 标题自动生成右侧跟随目录与移动端折叠目录</td></tr><tr><td style="text-align: left;">全文搜索</td><td style="text-align: left;">支持按文章标题、摘要与正文内容实时模糊检索</td></tr><tr><td style="text-align: left;">代码高亮</td><td style="text-align: left;">自动识别语言并高亮展示，附带一键复制按钮</td></tr><tr><td style="text-align: left;">草稿模式</td><td style="text-align: left;">在 frontmatter 中设置 <code>draft: true</code> 即可暂不发布</td></tr></tbody></table></div>
 <h2 id="写在最后">写在最后<a class="heading-anchor" href="#写在最后" aria-label="Link to 写在最后">#</a></h2>
 <p>把复杂留给工具，把安静和自由留给写作。接下来这里会陆续记录一些技术探索、工程笔记与日常随想。</p>
         </div>

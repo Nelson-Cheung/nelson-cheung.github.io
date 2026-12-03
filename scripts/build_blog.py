@@ -49,9 +49,9 @@ class Post:
     slug: str
     title: str
     date: str
-    tags: List[str]
     summary: str
     body_html: str
+    search_text: str
     toc: List[Heading]
     reading_minutes: int
     has_code: bool
@@ -478,8 +478,8 @@ def render_shell_head(title: str, description: str, rel_root: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{html.escape(title)} · {SITE_AUTHOR}</title>
   <meta name="description" content="{html.escape(description, quote=True)}">
-  <link rel="stylesheet" href="{rel_root}css/space-page.css">
-  <link rel="stylesheet" href="{rel_root}css/blog.css">
+  <link rel="stylesheet" href="{rel_root}css/space-page.css?v=2">
+  <link rel="stylesheet" href="{rel_root}css/blog.css?v=2">
   <link rel="stylesheet" href="{FA_CDN}" integrity="{FA_INTEGRITY}" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>"""
 
@@ -496,127 +496,140 @@ def render_shell_footer(rel_root: str) -> str:
   <script type="module" src="{rel_root}js/space-background.js"></script>"""
 
 
+def build_search_text(title: str, date: str, summary: str, body: str) -> str:
+    plain = re.sub(r"```[A-Za-z0-9_+\-\.#]*", " ", body)
+    plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", plain)
+    plain = re.sub(r"[`*_~#>|\[\]()]", " ", plain)
+    combined = f"{title} {date} {summary} {plain}"
+    return re.sub(r"\s+", " ", combined).strip().lower()
+
+
 def render_blog_index(posts: List[Post]) -> str:
-    tag_counter: Counter = Counter()
+    rows_html: List[str] = []
     for p in posts:
-        for t in p.tags:
-            tag_counter[t] += 1
-
-    sorted_tags = sorted(tag_counter.items(), key=lambda kv: (-kv[1], kv[0].lower()))
-
-    filter_buttons = [
-        f'<button class="tag-filter-btn is-active" type="button" data-tag="all">'
-        f'All <span class="tag-count">{len(posts)}</span></button>'
-    ]
-    for tag, count in sorted_tags:
-        esc_tag = html.escape(tag, quote=True)
-        filter_buttons.append(
-            f'<button class="tag-filter-btn" type="button" data-tag="{esc_tag}">'
-            f'{html.escape(tag)} <span class="tag-count">{count}</span></button>'
-        )
-
-    cards_html: List[str] = []
-    for p in posts:
-        tags_attr = html.escape("|".join(p.tags), quote=True)
-        chips = "".join(
-            f'<button class="tag-chip" type="button" data-filter-tag="{html.escape(t, quote=True)}">#{html.escape(t)}</button>'
-            for t in p.tags
-        )
-        summary_block = (
-            f'<p class="post-card-summary">{html.escape(p.summary)}</p>'
-            if p.summary
-            else ""
-        )
-        tags_block = f'<div class="post-tags">{chips}</div>' if chips else ""
-        cards_html.append(
-            f'<article class="post-card" data-tags="{tags_attr}">'
-            f'<div class="post-meta">'
-            f'<time datetime="{html.escape(p.date, quote=True)}">{html.escape(p.date)}</time>'
-            f'<span class="meta-sep">·</span>'
-            f'<span>{p.reading_minutes} min read</span>'
-            f"</div>"
-            f'<h2 class="post-card-title"><a href="./{html.escape(p.slug, quote=True)}/">{html.escape(p.title)}</a></h2>'
-            f"{summary_block}"
-            f"{tags_block}"
-            f"</article>"
+        search_attr = html.escape(p.search_text, quote=True)
+        rows_html.append(
+            f'<a class="post-row" href="./{html.escape(p.slug, quote=True)}/" data-search="{search_attr}">'
+            f'<span class="post-row-left">'
+            f'<i class="far fa-file-lines post-row-icon" aria-hidden="true"></i>'
+            f'<span class="post-row-title">{html.escape(p.title)}</span>'
+            f"</span>"
+            f'<time class="post-row-date" datetime="{html.escape(p.date, quote=True)}">{html.escape(p.date)}</time>'
+            f"</a>"
         )
 
     post_list_content = (
-        "\n".join(cards_html)
-        if cards_html
-        else '<div class="empty-state">还没有文章，在 <code>blog/posts/</code> 下新建一个 Markdown 文件即可开始写作。</div>'
+        "\n".join(rows_html)
+        if rows_html
+        else '<div class="empty-state"><i class="far fa-folder-open" aria-hidden="true"></i></div>'
     )
 
-    filter_script = """
+    search_script = """
   <script>
     (function () {
-      const buttons = Array.from(document.querySelectorAll('.tag-filter-btn'));
-      const cards = Array.from(document.querySelectorAll('.post-card'));
-      const chips = Array.from(document.querySelectorAll('.tag-chip[data-filter-tag]'));
-      const emptyEl = document.getElementById('filter-empty');
+      const input = document.getElementById('blog-search-input');
+      const clearBtn = document.getElementById('blog-search-clear');
+      const kbdHint = document.getElementById('blog-search-kbd');
+      const rows = Array.from(document.querySelectorAll('.post-row'));
+      const emptyEl = document.getElementById('search-empty');
+      if (!input) return;
 
-      function applyTag(tag, updateUrl) {
+      const total = rows.length;
+
+      function applySearch(rawQuery, updateUrl) {
+        const query = rawQuery.trim();
+        const terms = query.toLowerCase().split(/\\s+/).filter(Boolean);
         let visible = 0;
-        buttons.forEach((btn) => {
-          btn.classList.toggle('is-active', btn.dataset.tag === tag);
-        });
-        cards.forEach((card) => {
-          const tags = (card.dataset.tags || '').split('|').filter(Boolean);
-          const match = tag === 'all' || tags.includes(tag);
-          card.classList.toggle('is-hidden', !match);
+
+        rows.forEach((row) => {
+          const haystack = row.dataset.search || '';
+          const match = terms.every((term) => haystack.includes(term));
+          row.classList.toggle('is-hidden', !match);
           if (match) visible += 1;
         });
-        if (emptyEl) {
-          emptyEl.hidden = visible > 0 || cards.length === 0;
-        }
+
+        if (clearBtn) clearBtn.hidden = !query;
+        if (kbdHint) kbdHint.hidden = Boolean(query);
+        if (emptyEl) emptyEl.hidden = visible > 0 || total === 0;
+
         if (updateUrl) {
           const url = new URL(window.location.href);
-          if (tag === 'all') {
-            url.searchParams.delete('tag');
+          if (query) {
+            url.searchParams.set('q', query);
           } else {
-            url.searchParams.set('tag', tag);
+            url.searchParams.delete('q');
           }
           window.history.replaceState({}, '', url);
         }
       }
 
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => applyTag(btn.dataset.tag, true));
+      input.addEventListener('input', () => applySearch(input.value, true));
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          input.value = '';
+          applySearch('', true);
+          input.focus();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== input && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          e.preventDefault();
+          input.focus();
+        } else if (e.key === 'Escape' && document.activeElement === input) {
+          if (input.value) {
+            input.value = '';
+            applySearch('', true);
+          } else {
+            input.blur();
+          }
+        }
       });
 
-      chips.forEach((chip) => {
-        chip.addEventListener('click', () => applyTag(chip.dataset.filterTag, true));
-      });
-
-      const initialTag = new URLSearchParams(window.location.search).get('tag');
-      if (initialTag && buttons.some((b) => b.dataset.tag === initialTag)) {
-        applyTag(initialTag, false);
+      const initialQuery = new URLSearchParams(window.location.search).get('q');
+      if (initialQuery) {
+        input.value = initialQuery;
+        applySearch(initialQuery, false);
       }
     })();
   </script>"""
 
     return (
-        render_shell_head("Blog", f"{SITE_AUTHOR} 的深空日志与随笔", "../")
+        render_shell_head("Deep Space", f"Deep Space · {SITE_AUTHOR}", "../")
         + "\n<body>\n"
         + render_shell_header("../")
         + f"""
     <main class="blog-main">
-      <a class="back-link" href="../">← Home</a>
-      <section class="blog-hero">
-        <h1><span class="gradient-text">Deep Space Log</span></h1>
-        <p class="blog-subtitle">记录思考、技术探索与生活片段 · 共 {len(posts)} 篇</p>
-      </section>
-      <div class="tag-filter-bar" role="region" aria-label="按标签筛选文章">
-        {''.join(filter_buttons)}
+      <div class="blog-top-bar">
+        <a class="icon-nav-btn" href="../" aria-label="Home" title="Home">
+          <i class="fas fa-house" aria-hidden="true"></i>
+        </a>
+        <h1 class="blog-title"><span class="gradient-text">Deep Space</span></h1>
       </div>
-      <section class="post-list" aria-label="文章列表">
+      <div class="blog-search" role="search">
+        <i class="fas fa-magnifying-glass blog-search-icon" aria-hidden="true"></i>
+        <input
+          id="blog-search-input"
+          class="blog-search-input"
+          type="search"
+          placeholder="Search"
+          autocomplete="off"
+          aria-label="Search posts"
+        >
+        <kbd id="blog-search-kbd" class="blog-search-kbd" aria-hidden="true">/</kbd>
+        <button id="blog-search-clear" class="blog-search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
+      </div>
+      <section class="post-list" aria-label="Posts">
         {post_list_content}
       </section>
-      <div id="filter-empty" class="empty-state" hidden>该标签下暂无文章。</div>
+      <div id="search-empty" class="empty-state" hidden>
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+      </div>
     </main>
 """
         + render_shell_footer("../")
-        + filter_script
+        + search_script
         + "\n</body>\n</html>\n"
     )
 
@@ -655,12 +668,6 @@ def render_post_page(post: Post, prev_post: Post | None, next_post: Post | None)
         if has_toc
         else ""
     )
-
-    tags_html = "".join(
-        f'<a class="tag-chip" href="../?tag={html.escape(t, quote=True)}">#{html.escape(t)}</a>'
-        for t in post.tags
-    )
-    tags_block = f'<div class="post-tags">{tags_html}</div>' if tags_html else ""
 
     nav_links: List[str] = []
     if prev_post:
@@ -760,9 +767,12 @@ def render_post_page(post: Post, prev_post: Post | None, next_post: Post | None)
     <main class="page-layout">
       <article class="surface-card">
         <div class="page-top-nav">
-          <a class="back-link" href="../">← Blog</a>
-          <span class="meta-sep">/</span>
-          <a class="back-link" href="../../">Home</a>
+          <a class="icon-nav-btn" href="../" aria-label="Deep Space" title="Deep Space">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+          </a>
+          <a class="icon-nav-btn" href="../../" aria-label="Home" title="Home">
+            <i class="fas fa-house" aria-hidden="true"></i>
+          </a>
         </div>
         <header class="article-header">
           <div class="post-meta">
@@ -771,7 +781,6 @@ def render_post_page(post: Post, prev_post: Post | None, next_post: Post | None)
             <span>{post.reading_minutes} min read</span>
           </div>
           <h1 class="article-title">{html.escape(post.title)}</h1>
-          {tags_block}
         </header>
         {toc_mobile_html}
         <div class="prose">
@@ -831,7 +840,6 @@ def build() -> None:
         seen_slugs.add(slug)
 
         title = str(meta.get("title") or slug.replace("-", " ").title())
-        tags = normalize_tags(meta.get("tags"))
         summary = str(meta.get("summary") or extract_fallback_summary(body))
 
         renderer = MarkdownRenderer()
@@ -842,9 +850,9 @@ def build() -> None:
                 slug=slug,
                 title=title,
                 date=date,
-                tags=tags,
                 summary=summary,
                 body_html=body_html,
+                search_text=build_search_text(title, date, summary, body),
                 toc=renderer.toc,
                 reading_minutes=estimate_reading_minutes(body),
                 has_code=renderer.has_code,

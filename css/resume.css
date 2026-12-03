@@ -1,55 +1,86 @@
 /* Resume-specific minimalist styles extending css/space-page.css */
 
 .resume-header {
-  padding-bottom: 1.5rem;
-  margin-bottom: 2rem;
+  padding-bottom: 1.35rem;
+  margin-bottom: 1.85rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.resume-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
 .resume-name {
-  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  font-size: clamp(1.85rem, 3.4vw, 2.45rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
   letter-spacing: 0.01em;
-  margin-bottom: 0.35rem;
 }
 
-.resume-meta {
-  color: var(--text-muted);
-  font-size: 0.92rem;
-}
-
-/* Inline pill links */
-.resume-pill {
+/* Icon-only action links */
+.icon-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.16rem 0.58rem;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 500;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.84rem;
   color: var(--accent-cyan);
   text-decoration: none;
   background: rgba(139, 216, 255, 0.08);
   border: 1px solid rgba(139, 216, 255, 0.22);
-  vertical-align: middle;
-  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
-.resume-pill i {
-  font-size: 0.74rem;
-}
-
-.resume-pill:hover {
+.icon-link:hover {
   color: var(--accent-amber);
-  border-color: rgba(255, 183, 107, 0.52);
-  background: rgba(255, 183, 107, 0.12);
+  border-color: rgba(255, 183, 107, 0.55);
+  background: rgba(255, 183, 107, 0.14);
+  transform: translateY(-1px);
+}
+
+.logo-slot {
+  width: 28px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.org-logo {
+  max-width: 24px;
+  max-height: 22px;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px rgba(139, 216, 255, 0.18));
+}
+
+.org-logo-wide {
+  max-width: 28px;
+  max-height: 22px;
+}
+
+.org-fallback-icon {
+  font-size: 0.92rem;
+  color: var(--accent-amber);
+  opacity: 0.88;
+}
+
+.compact-main-pub {
+  flex-wrap: nowrap;
 }
 
 /* Sections */
 .resume-section {
   scroll-margin-top: 2rem;
-  margin-bottom: 2.15rem;
+  margin-bottom: 1.85rem;
 }
 
 .resume-section:last-child {
@@ -60,149 +91,24 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   font-weight: 650;
   color: var(--text-primary);
   letter-spacing: 0.02em;
-  padding-bottom: 0.45rem;
-  margin-bottom: 1rem;
+  padding-bottom: 0.42rem;
+  margin-bottom: 0.85rem;
   border-bottom: 1px solid rgba(155, 220, 255, 0.12);
 }
 
-.resume-section-title::before {
-  content: "";
-  width: 3px;
-  height: 0.95rem;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #FFB76B 0%, #FF7F04 100%);
+.resume-section-title i {
+  font-size: 0.92rem;
+  color: var(--accent-amber);
+  width: 1.1rem;
+  text-align: center;
   flex-shrink: 0;
 }
 
-/* Timeline list */
-.resume-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-}
-
-.resume-item {
-  position: relative;
-  padding-left: 1rem;
-  border-left: 1px solid rgba(155, 220, 255, 0.16);
-}
-
-.resume-item::before {
-  content: "";
-  position: absolute;
-  left: -3px;
-  top: 0.55rem;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent-cyan);
-  box-shadow: 0 0 8px rgba(139, 216, 255, 0.55);
-}
-
-.resume-item-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.4rem 1.25rem;
-  flex-wrap: wrap;
-}
-
-.resume-item-title {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  line-height: 1.4;
-}
-
-.resume-item-date {
-  font-size: 0.83rem;
-  color: var(--accent-amber);
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.resume-item-subtitle {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  margin-top: 0.18rem;
-}
-
-.resume-bullets {
-  margin: 0.45rem 0 0 1.1rem;
-  color: var(--text-body);
-  font-size: 0.92rem;
-  line-height: 1.65;
-}
-
-.resume-bullets li {
-  margin: 0.2rem 0;
-}
-
-.resume-bullets li::marker {
-  color: var(--accent-cyan);
-}
-
-/* Publication card */
-.pub-card {
-  padding: 1rem 1.2rem;
-  border-radius: var(--radius-md);
-  background: rgba(4, 12, 18, 0.52);
-  border: 1px solid rgba(155, 220, 255, 0.14);
-}
-
-.pub-title {
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  line-height: 1.42;
-  margin-bottom: 0.35rem;
-}
-
-.pub-authors {
-  font-size: 0.89rem;
-  color: var(--text-body);
-  margin-bottom: 0.45rem;
-}
-
-.pub-authors strong {
-  color: #fff;
-  font-weight: 650;
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 183, 107, 0.55);
-  text-underline-offset: 3px;
-}
-
-.pub-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-}
-
-.pub-venue {
-  font-size: 0.86rem;
-  color: var(--text-muted);
-}
-
-.pub-venue em {
-  color: rgba(220, 238, 252, 0.88);
-}
-
-.pub-links {
-  display: inline-flex;
-  gap: 0.4rem;
-}
-
-/* Compact rows for Talks, Awards, Teaching */
+/* Unified single-line compact rows */
 .compact-list {
   display: flex;
   flex-direction: column;
@@ -211,45 +117,61 @@
 
 .compact-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.35rem 1.25rem;
-  padding: 0.52rem 0.85rem;
+  gap: 0.45rem 0.85rem;
+  padding: 0.58rem 0.9rem;
   border-radius: var(--radius-sm);
-  background: rgba(4, 12, 18, 0.38);
-  border: 1px solid rgba(155, 220, 255, 0.09);
+  background: rgba(4, 12, 18, 0.42);
+  border: 1px solid rgba(155, 220, 255, 0.1);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.compact-row:hover {
+  border-color: rgba(155, 220, 255, 0.24);
+  background: rgba(8, 20, 30, 0.6);
 }
 
 .compact-main {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.35rem 0.6rem;
+  gap: 0.35rem 0.65rem;
   min-width: 0;
 }
 
 .compact-title {
-  font-size: 0.93rem;
+  font-size: 0.92rem;
   font-weight: 550;
   color: var(--text-primary);
+  line-height: 1.45;
 }
 
 .compact-sub {
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
 }
 
 .compact-date {
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   font-weight: 500;
   color: var(--accent-amber);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.compact-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   flex-shrink: 0;
 }
 
 @media (max-width: 640px) {
   .compact-row {
     flex-direction: column;
-    gap: 0.2rem;
+    align-items: flex-start;
+    gap: 0.35rem;
   }
 }
