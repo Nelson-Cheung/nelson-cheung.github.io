@@ -93,28 +93,50 @@
   border-bottom: 1px solid rgba(155, 220, 255, 0.12);
 }
 
-/* Unified single-line compact rows */
+/* Unified single-line glowing timeline rows (no boxed borders) */
 .compact-list {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.72rem;
+  margin-left: 4px;
+  padding-left: 1.15rem;
+  border-left: 1px solid rgba(155, 220, 255, 0.16);
 }
 
 .compact-row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.45rem 0.85rem;
-  padding: 0.58rem 0.9rem;
+  gap: 0.45rem 0.9rem;
+  padding: 0.22rem 0.45rem;
   border-radius: var(--radius-sm);
-  background: rgba(4, 12, 18, 0.42);
-  border: 1px solid rgba(155, 220, 255, 0.1);
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition: background 0.2s ease;
+}
+
+.compact-row::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.15rem - 3.5px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px rgba(139, 216, 255, 0.75);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .compact-row:hover {
-  border-color: rgba(155, 220, 255, 0.24);
-  background: rgba(8, 20, 30, 0.6);
+  background: rgba(139, 216, 255, 0.05);
+}
+
+.compact-row:hover::before {
+  background: var(--accent-amber);
+  box-shadow: 0 0 10px rgba(255, 183, 107, 0.9);
+  transform: translateY(-50%) scale(1.25);
 }
 
 .compact-main {
