@@ -478,8 +478,11 @@ def render_shell_head(title: str, description: str, rel_root: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{html.escape(title)} · {SITE_AUTHOR}</title>
   <meta name="description" content="{html.escape(description, quote=True)}">
-  <link rel="stylesheet" href="{rel_root}css/space-page.css?v=2">
-  <link rel="stylesheet" href="{rel_root}css/blog.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{rel_root}css/space-page.css?v=7">
+  <link rel="stylesheet" href="{rel_root}css/blog.css?v=7">
   <link rel="stylesheet" href="{FA_CDN}" integrity="{FA_INTEGRITY}" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>"""
 
