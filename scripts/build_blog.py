@@ -271,13 +271,27 @@ def estimate_reading_minutes(md_text: str) -> int:
     return max(1, math.ceil(minutes))
 
 
+def extract_leading_h1(body: str) -> Tuple[Optional[str], str]:
+    """If a post starts with a top-level `# Title`, extract it as title and strip from body."""
+    lines = body.splitlines()
+    idx = 0
+    while idx < len(lines) and not lines[idx].strip():
+        idx += 1
+    if idx < len(lines):
+        m = re.match(r"^#\s+(.+?)\s*#*\s*$", lines[idx].strip())
+        if m:
+            rest = "\n".join(lines[idx + 1 :]).lstrip("\n")
+            return m.group(1).strip(), rest
+    return None, body
+
+
 def extract_fallback_summary(md_text: str, max_len: int = 140) -> str:
     cleaned = re.sub(r"```[\s\S]*?```", "", md_text)
     for block in re.split(r"\n\s*\n", cleaned):
         b = block.strip()
         if not b or b.startswith(("#", ">", "-", "*", "|", "![")):
             continue
-        plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", b)
+        plain = re.sub(r"\[((?:[^\[\]]|\[[^\]]*\])+)\]\([^)]+\)", r"\1", b)
         plain = re.sub(r"[`*_~]", "", plain)
         plain = re.sub(r"\s+", " ", plain).strip()
         if plain:
@@ -287,7 +301,7 @@ def extract_fallback_summary(md_text: str, max_len: int = 140) -> str:
 
 def build_search_text(title: str, date: str, summary: str, body: str, topic_terms: str = "") -> str:
     plain = re.sub(r"```[A-Za-z0-9_+\-\.#]*", " ", body)
-    plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", plain)
+    plain = re.sub(r"\[((?:[^\[\]]|\[[^\]]*\])+)\]\([^)]+\)", r"\1", plain)
     plain = re.sub(r"[`*_~#>|\[\]()]", " ", plain)
     combined = f"{title} {date} {topic_terms} {summary} {plain}"
     return re.sub(r"\s+", " ", combined).strip().lower()
@@ -333,7 +347,7 @@ class MarkdownRenderer:
             extra = ' target="_blank" rel="noopener"' if is_ext else ""
             return f'<a href="{href}"{extra}>{label}</a>'
 
-        text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", replace_link, text)
+        text = re.sub(r"\[((?:[^\[\]]|\[[^\]]*\])+)\]\(([^)\s]+)\)", replace_link, text)
 
         text = re.sub(r"\*\*\*([^\*]+)\*\*\*", r"<strong><em>\1</em></strong>", text)
         text = re.sub(r"\*\*([^\*]+)\*\*", r"<strong>\1</strong>", text)
@@ -396,7 +410,9 @@ class MarkdownRenderer:
             if h_match:
                 level = len(h_match.group(1))
                 raw_text = h_match.group(2).strip()
-                plain_text = re.sub(r"[`*_~]", "", re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", raw_text))
+                plain_text = re.sub(
+                    r"[`*_~]", "", re.sub(r"\[((?:[^\[\]]|\[[^\]]*\])+)\]\([^)]+\)", r"\1", raw_text)
+                )
                 anchor = self.unique_anchor(plain_text)
                 if level in (2, 3):
                     self.toc.append(Heading(level=level, text=plain_text, anchor=anchor))
@@ -1186,7 +1202,12 @@ def scan_folder(
         base_slug, date, has_explicit_date = derive_slug_and_date(base_stem, meta)
         out_slug = f"{base_slug}-en" if lang == "en" else base_slug
 
-        title = str(meta.get("title") or base_slug.replace("-", " ").title())
+        h1_title, body_without_h1 = extract_leading_h1(body)
+        if not meta.get("title") and h1_title:
+            title = h1_title
+            body = body_without_h1
+        else:
+            title = str(meta.get("title") or base_slug.replace("-", " ").title())
         summary = str(meta.get("summary") or extract_fallback_summary(body))
 
         renderer = MarkdownRenderer()
