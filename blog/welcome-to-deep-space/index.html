@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../../css/space-page.css?v=7">
-  <link rel="stylesheet" href="../../css/blog.css?v=7">
+  <link rel="stylesheet" href="../../css/space-page.css?v=8">
+  <link rel="stylesheet" href="../../css/blog.css?v=8">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
@@ -20,19 +20,23 @@
   <div class="page-shell">
     <main class="page-layout">
       <article class="surface-card">
-        <div class="page-top-nav">
-          <a class="icon-nav-btn" href="../" aria-label="Deep Space" title="Deep Space">
-            <i class="fas fa-arrow-left" aria-hidden="true"></i>
-          </a>
-          <a class="icon-nav-btn" href="../../" aria-label="Home" title="Home">
-            <i class="fas fa-house" aria-hidden="true"></i>
-          </a>
+        <div class="page-top-nav post-top-nav">
+          <div class="post-top-left">
+            <a class="icon-nav-btn" href="../" aria-label="Deep Space" title="Deep Space">
+              <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            </a>
+            <a class="icon-nav-btn" href="../../" aria-label="Home" title="Home">
+              <i class="fas fa-house" aria-hidden="true"></i>
+            </a>
+          </div>
+          <div class="lang-switch" role="group" aria-label="Language"><a class="lang-seg-btn" href="../welcome-to-deep-space-en/" data-set-lang="en">EN</a><a class="lang-seg-btn is-active" href="./" data-set-lang="zh">中</a></div>
         </div>
         <header class="article-header">
           <div class="post-meta">
             <time datetime="2026-12-02">2026-12-02</time>
             <span class="meta-sep">·</span>
             <span>3 min read</span>
+            
           </div>
           <h1 class="article-title">深空启航：用纯静态方式搭建个人博客</h1>
         </header>
@@ -72,13 +76,13 @@ python3 -m http.server 8000</code></pre></div>
     cp -R blog css images js media uploads _site/</code></pre></div>
 <h3 id="支持的排版特性">支持的排版特性<a class="heading-anchor" href="#支持的排版特性" aria-label="Link to 支持的排版特性">#</a></h3>
 <p>构建脚本支持常见的 Markdown 语法与阅读体验增强：</p>
-<div class="table-wrap"><table><thead><tr><th style="text-align: left;">功能</th><th style="text-align: left;">说明</th></tr></thead><tbody><tr><td style="text-align: left;">自动目录（TOC）</td><td style="text-align: left;">根据 <code>H2</code> / <code>H3</code> 标题自动生成右侧跟随目录与移动端折叠目录</td></tr><tr><td style="text-align: left;">全文搜索</td><td style="text-align: left;">支持按文章标题、摘要与正文内容实时模糊检索</td></tr><tr><td style="text-align: left;">代码高亮</td><td style="text-align: left;">自动识别语言并高亮展示，附带一键复制按钮</td></tr><tr><td style="text-align: left;">草稿模式</td><td style="text-align: left;">在 frontmatter 中设置 <code>draft: true</code> 即可暂不发布</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th style="text-align: left;">功能</th><th style="text-align: left;">说明</th></tr></thead><tbody><tr><td style="text-align: left;">中英切换</td><td style="text-align: left;">同目录下在中文文件名后加 <code>en</code>（或 <code>-en</code>）即可自动配对英文版</td></tr><tr><td style="text-align: left;">专题目录</td><td style="text-align: left;">在 <code>blog/posts/</code> 下新建一级子文件夹即可自动生成专题分类</td></tr><tr><td style="text-align: left;">自动目录（TOC）</td><td style="text-align: left;">根据 <code>H2</code> / <code>H3</code> 标题自动生成右侧跟随刻度与移动端折叠目录</td></tr><tr><td style="text-align: left;">全文搜索</td><td style="text-align: left;">支持按文章标题、摘要与正文内容实时模糊检索</td></tr><tr><td style="text-align: left;">代码高亮</td><td style="text-align: left;">自动识别语言并高亮展示，附带一键复制按钮</td></tr><tr><td style="text-align: left;">草稿模式</td><td style="text-align: left;">在 frontmatter 中设置 <code>draft: true</code> 即可暂不发布</td></tr></tbody></table></div>
 <h2 id="写在最后">写在最后<a class="heading-anchor" href="#写在最后" aria-label="Link to 写在最后">#</a></h2>
 <p>把复杂留给工具，把安静和自由留给写作。接下来这里会陆续记录一些技术探索、工程笔记与日常随想。</p>
         </div>
         
       </article>
-      <aside class="toc-rail" aria-label="文章目录"><div class="toc-ticks" aria-hidden="true"><a class="toc-tick toc-level-2" href="#为什么不用博客框架" aria-label="为什么不用博客框架" title="为什么不用博客框架"></a>
+      <aside class="toc-rail" aria-label="Contents"><div class="toc-ticks" aria-hidden="true"><a class="toc-tick toc-level-2" href="#为什么不用博客框架" aria-label="为什么不用博客框架" title="为什么不用博客框架"></a>
 <a class="toc-tick toc-level-2" href="#如何写一篇新文章" aria-label="如何写一篇新文章" title="如何写一篇新文章"></a>
 <a class="toc-tick toc-level-3" href="#本地预览与自动部署" aria-label="本地预览与自动部署" title="本地预览与自动部署"></a>
 <a class="toc-tick toc-level-3" href="#支持的排版特性" aria-label="支持的排版特性" title="支持的排版特性"></a>
@@ -93,6 +97,13 @@ python3 -m http.server 8000</code></pre></div>
   <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js" defer onload="if(window.hljs)hljs.highlightAll()"></script>
   <script>
     (function () {
+      // Persist language preference when clicking language switch
+      document.querySelectorAll('[data-set-lang]').forEach((el) => {
+        el.addEventListener('click', () => {
+          try { window.localStorage.setItem('blog-lang', el.dataset.setLang); } catch (_) {}
+        });
+      });
+
       // Copy code button handler
       document.querySelectorAll('.copy-code-btn').forEach((btn) => {
         btn.addEventListener('click', async () => {
